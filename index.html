@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICU Dashboard - Caring Hearts</title>
+    <!-- Linking the same CSS file for consistency -->
+    <link rel="stylesheet" href="style.css">
+    <script src="ICU_Project.js"></script>
+</head>
+<body>
+
+   
+    <nav class="navbar">
+        <div class="logo">🏥 Caring Hearts</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="dashboard.html" class="active">Dashboard</a></li>
+        </ul>
+    </nav>
+
+    
+    <main class="container">
+        
+        <h1 class="dash-title">📊 ICU Bed Dashboard</h1>
+
+        
+        <section class="dash-cards">
+            <div class="card card-total">
+                <span class="label">🛏️ Total Beds</span>
+                <span class="value" >20</span>
+            </div>
+            <div class="card card-available">
+                <span class="label">✅ Available</span>
+                <span class="value" id="availableCount" >08</span>
+            </div>
+            <div class="card card-occupied">
+                <span class="label">❤️ Occupied</span>
+                <span class="value" id="occupiedCount" >12</span>
+            </div>
+            <div class="card card-emergency">
+                <span class="label">🚨 Emergencies</span>
+                <span class="value">03</span>
+            </div>
+        </section>
+
+        
+        <section class="table-container">
+            <h2>🛌 Bed Management Table</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bed ID</th>
+                        <th>Status</th>
+                        <th>Patient Name</th>
+                        <th>Age</th>
+                        <th>Level</th>
+                        <th>Adm. Date</th>
+                        <th>Doctor</th>
+                        <th>Notes</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="patientTableBody">
+                    <tr>
+                        <td><strong>ICU-01</strong></td>
+                        <td><span class="status status-occupied">Occupied</span></td>
+                        <td>John Miller</td>
+                        <td>45</td>
+                        <td>High</td>
+                        <td>2024-05-10</td>
+                        <td>Dr. Smith 🩺</td>
+                        <td>Recovery post-surgery.</td>
+                        <td><button class="btn-delete" onclick="removePatient(this)">Discharge</button></td>
+                    </tr>
+                    <tr>
+                        <td><strong>ICU-02</strong></td>
+                        <td><span class="status status-available">Available</span></td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>Ready for use.</td>
+                        <td><button class="btn-delete" onclick="removePatient(this)">Discharge</button></td>
+                    </tr>
+                    <tr>
+                        <td><strong>ICU-03</strong></td>
+                        <td><span class="status status-critical">Occupied</span></td>
+                        <td>Sarah Chen</td>
+                        <td>28</td>
+                        <td>Critical</td>
+                        <td>2024-05-12</td>
+                        <td>Dr. Patel 🩺</td>
+                        <td>Monitor heart rate.</td>
+                        <td><button class="btn-delete" onclick="removePatient(this)">Discharge</button></td>
+                    </tr>
+                    <tr>
+                        <td><strong>ICU-04</strong></td>
+                        <td><span class="status status-available">Available</span></td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>Cleaning soon.</td>
+                        <td><button class="btn-delete" onclick="removePatient(this)">Discharge</button></td>
+                    </tr>
+                    <tr>
+                        <td><strong>ICU-05</strong></td>
+                        <td><span class="status status-occupied">Occupied</span></td>
+                        <td>Robert Bruce</td>
+                        <td>62</td>
+                        <td>Medium</td>
+                        <td>2024-05-13</td>
+                        <td>Dr. Wilson 🩺</td>
+                        <td>Stable condition.</td>
+                        <td><button class="btn-delete" onclick="removePatient(this)">Discharge</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        
+        <section class="form-container">
+            <h2>➕ Add New Patient Admission</h2>
+            <form action="#" onsubmit="return false" id="admissionForm"> <!-- Beginner friendly: doesn't actually refresh page -->
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Patient Name 👤</label>
+                        <input type="text" placeholder="Enter Full Name" id="patientName">
+                    </div>
+                    <div class="form-group">
+                        <label>Age 🎂</label>
+                        <input type="number" placeholder="Enter Age" id="patientAge">
+                    </div>
+                    <div class="form-group">
+                        <label>Assigned Bed 🛏️</label>
+                        <select id="assignedBed">
+                            <option value="Select Available Bed : " disabled selected>Select Available Bed : </option>
+                            <option>ICU-02</option>
+                            <option>ICU-04</option>
+                            <option>ICU-06</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Critical Level ❤️</label>
+                        <select id="criticalLevel">
+                            <option disabled selected>Select Patient's Critical Level</option>
+                            <option>Medium</option>
+                            <option>High</option>
+                            <option>Critical</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Admission Date 📅</label>
+                        <input type="date" id="admissionDate">
+                    </div>
+                    <div class="form-group">
+                        <label>Doctor In Charge 🩺</label>
+                        <input type="text" placeholder="Doctor Name" id="doctorInCharge">
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label>Notes 📝</label>
+                        <input type="text" placeholder="Special medical notes..." id="medicalNotes">
+                    </div>
+                    <button type="submit" class="btn btn-form" onclick="add_new_patient()">Admit Patient Now 🚑</button>
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+    
+    <footer>
+        <p>© 2026 Caring Hearts ICU | Stay Safe </p>
+    </footer>
+
+</body>
+</html>
